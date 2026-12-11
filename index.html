@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpendWise | Expense Manager</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#">spend<span>wise</span></a>
+    <span class="header-note">PERSONAL MONEY MANAGER</span>
+  </header>
+  <main class="wrap">
+    <section class="welcome">
+      <div><p class="overline">YOUR FINANCES AT A GLANCE</p><h1>Make every rupee<br><span>count.</span></h1>
+      <p class="intro">Track your income, understand your spending and stay on budget.</p></div>
+      <div class="today-card"><small>TODAY</small><strong id="todayText"></strong></div>
+    </section>
+    <section class="summary-grid">
+      <article class="summary-card net-card"><span>NET BALANCE</span><strong id="netTotal">₹0.00</strong><small>Income − expenses</small></article>
+      <article class="summary-card"><span>INCOME</span><strong class="income-text" id="incomeTotal">₹0.00</strong><small>Total money received</small></article>
+      <article class="summary-card"><span>EXPENSES</span><strong class="expense-text" id="expenseTotal">₹0.00</strong><small>Total money spent</small></article>
+    </section>
+    <section class="main-grid">
+      <form class="card entry-card" id="entryForm">
+        <div class="card-heading"><div><p class="overline">NEW RECORD</p><h2>Add transaction</h2></div><span class="plus">＋</span></div>
+        <label for="title">Transaction name</label>
+        <input id="title" maxlength="70" placeholder="e.g. Travel allowance" required>
+        <div class="input-row">
+          <div><label for="value">Amount (₹)</label><input id="value" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+          <div><label for="kind">Transaction type</label><select id="kind"><option value="income">Income</option><option value="expense">Expense</option></select></div>
+        </div>
+        <label for="when">Transaction date</label><input id="when" type="date" required>
+        <button class="add-btn" type="submit">Save transaction <span>→</span></button>
+        <p class="form-hint">Your entries are saved in this browser.</p>
+      </form>
+      <section class="card records-card">
+        <div class="records-top"><div><p class="overline">ACTIVITY</p><h2>Transaction history</h2></div>
+          <select id="typeFilter" aria-label="Filter transactions"><option value="all">All types</option><option value="income">Income</option><option value="expense">Expense</option></select>
+        </div>
+        <div id="recordList" class="record-list"></div>
+        <div id="noRecords" class="empty-state"><span>◎</span><p>No records found</p><small>Add a transaction to see it here.</small></div>
+        <div class="records-bottom"><span id="recordCount">0 transactions</span><button id="csvButton" type="button" class="csv-btn">Export CSV ↓</button></div>
+      </section>
+    </section>
+    <footer>SpendWise · Spend thoughtfully. Save consistently.</footer>
+  </main>
+</body>
+</html>
